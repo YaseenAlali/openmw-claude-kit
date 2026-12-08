@@ -1,0 +1,4 @@
+# Test-only: loaded by run_tests.py into a throwaway profile, never by openmw.cfg.
+GLOBAL: scripts/modtest/global.lua
+PLAYER: scripts/modtest/player.lua
+CUSTOM: scripts/modtest/actor.lua

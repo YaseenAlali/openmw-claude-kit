@@ -1,0 +1,72 @@
+# Example spec for tools/build.py: a small fetch quest offered by every publican.
+# Build: python3 tools/build.py docs/build-example.toml --out-dir /tmp/xx_example
+# Format: docs/build-spec.md. Copy it to mods/<your mod>/<your mod>.toml to start a mod.
+
+[mod]
+name = "xx_example"
+author = "you"
+description = "Publicans pay for rat meat from their cellars."
+prefix = "xx_"
+
+# StartScript: runs on new game AND every save load, so it also reaches existing saves.
+[[script]]
+id = "xx_init"
+start = true
+text = '''
+AddTopic "spare work"
+StopScript xx_init
+'''
+
+[[quest]]
+id = "xx_cellar"
+name = "Rats in the Cellar"
+  [[quest.stage]]
+  index = 10
+  text = "A publican will pay me 50 gold for five pieces of rat meat."
+  [[quest.stage]]
+  index = 100
+  text = "I brought the publican the rat meat and was paid."
+  finished = true
+
+# Infos are evaluated top to bottom: the first one whose conditions all pass is said.
+# Every info carries class = "Publican": a topic only lists for NPCs where one of its infos
+# matches, so a single catch-all line would offer "spare work" to everyone.
+[[dialogue]]
+id = "spare work"
+
+  [[dialogue.info]]
+  class = "Publican"
+  if = ["Journal xx_cellar == 10", "Item ingred_rat_meat_01 >= 5"]
+  text = "That's the lot? Good. Here's your 50 gold."
+  script = '''
+player->RemoveItem "ingred_rat_meat_01" 5
+player->AddItem "Gold_001" 50
+Journal xx_cellar 100'''
+
+  [[dialogue.info]]
+  class = "Publican"
+  if = ["Journal xx_cellar == 10"]
+  text = "I still need five pieces of rat meat."
+
+  [[dialogue.info]]
+  class = "Publican"
+  if = ["Journal xx_cellar >= 100"]
+  text = "Nothing else for now."
+
+  # Choice answers sit ABOVE the info that asks the question.
+  [[dialogue.info]]
+  class = "Publican"
+  if = ["Choice == 1"]
+  text = "Five pieces of rat meat, then. Bring them to me."
+  script = 'Journal xx_cellar 10'
+
+  [[dialogue.info]]
+  class = "Publican"
+  if = ["Choice == 2"]
+  text = "Suit yourself."
+
+  [[dialogue.info]]
+  class = "Publican"
+  text = "Rats keep getting into the stores. Bring me five pieces of rat meat and I'll pay you 50 gold."
+  # A basic string, since the text has an apostrophe (TOML literal strings have no escape for it).
+  script = "Choice \"I'll do it.\" 1 \"Not interested.\" 2"

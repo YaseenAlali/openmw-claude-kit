@@ -1,0 +1,4 @@
+# Scene director for the playtest skill: copy this folder next to the mod (e.g. <mod>/tests/director/)
+# and pass it to tools/playtest.py --director.
+GLOBAL: scripts/playtest_director/global.lua
+PLAYER: scripts/playtest_director/player.lua

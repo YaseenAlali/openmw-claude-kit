@@ -1,0 +1,8 @@
+# Your mods live in mods/<mod>/ (each ideally its own git repo); the kit doesn't track them.
+/mods/*
+!/mods/.gitkeep
+tests/.out/
+__pycache__/
+*.pyc
+*.000.omwaddon
+*.omwaddon.bak
